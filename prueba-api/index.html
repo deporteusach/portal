@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O6Fnpdm9Sb68vn2JtVp1pT4yQw+Ngw0fehfTh072X28='; style-src 'sha256-I9QimkQToyuvO6ko9O7bTrINVYIgLOOnjMnvJYvRGx4='; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Prueba aislada — Deportes USACH</title><link rel="icon" href="../assets/favicon.png"><style>body{font:16px system-ui;margin:0;background:#f3f6f7;color:#24434a}main{max-width:720px;margin:48px auto;padding:24px}section{background:white;padding:24px;border-radius:20px;border:1px solid #d4e3e2}button{background:#008f8e;color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font:14px system-ui}small{display:block;margin:18px 0;color:#526e73}</style></head><body><main><section><h1>Prueba aislada de acceso institucional</h1><p>Autenticación y consulta del perfil propio, exclusivamente de lectura.</p><pre id="resultado" role="status">Comprobando el transporte…</pre><button id="iniciar" disabled>Iniciar prueba institucional</button><small>Esta ruta no sustituye el portal publicado y no ejecuta notificaciones, sincronizaciones ni escrituras de negocio.</small></section></main><script>'use strict';
+const endpoint="https://script.google.com/macros/s/AKfycbwix_19GpDiSc3TVL6pqkjZ0Ju2ynnpAWRLnxyhpeB8FZJ9b_hCTQXAUIv3KCPxD75J/exec",out=document.getElementById('resultado'),button=document.getElementById('iniciar');
+const key='usach.oauth.prueba.real',sessionKey=key+'.sesion';
+const query=new URLSearchParams(location.search),code=query.get('code'),state=query.get('state'),error=query.get('error');
+if(location.search)history.replaceState(null,'',location.pathname);
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function show(text){out.textContent=text;}
+async function request(data){
+  const r=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error('TRANSPORTE_NO_DISPONIBLE');const body=await r.json();if(!body.ok)throw Error(body.error||'RESPUESTA_INVALIDA');return body.resultado;
+}
+async function profile(token){const result=await request({operacion:'perfil.consultar',sesion:token});show('CORS desde GitHub Pages: correcto.\nIdentidad institucional: comprobada por servidor.\nConsulta de perfil (solo lectura):\n'+JSON.stringify(result,null,2));}
+button.addEventListener('click',async()=>{button.disabled=true;try{
+  const verifier=b64(crypto.getRandomValues(new Uint8Array(32))),challenge=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+  const begin=await request({operacion:'auth.iniciar',desafio:challenge});
+  const target=new URL(begin.urlAutorizacion);if(target.origin!=='https://accounts.google.com'||target.pathname!=='/o/oauth2/v2/auth'||target.searchParams.get('state')!==begin.estado)throw Error('DESTINO_INVALIDO');
+  sessionStorage.setItem(key,JSON.stringify({estado:begin.estado,verificador:verifier,vence:Date.now()+300000}));location.assign(target.href);
+}catch(e){show('No se inició la prueba: '+e.message);button.disabled=false;}});
+(async()=>{try{
+  if(code||error){const raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);const flow=raw?JSON.parse(raw):null;
+    if(error||!flow||flow.estado!==state||flow.vence<=Date.now())throw Error('RETORNO_NO_VALIDO');
+    show('Comprobando el retorno institucional…');const auth=await request({operacion:'auth.completar',estado:state,codigo:code,verificador:flow.verificador});
+    sessionStorage.setItem(sessionKey,JSON.stringify({valor:auth.sesion,vence:Date.now()+auth.venceEn*1000}));await profile(auth.sesion);return;}
+  const r=await fetch(endpoint,{mode:'cors',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)}),health=await r.json();
+  if(!r.ok||!health.ok||r.type!=='cors')throw Error('CORS_NO_COMPROBADO');
+  show('CORS desde '+location.origin+': correcto.\n'+(health.configuracion?.habilitada?'Servidor de prueba habilitado.':'Preparación y consentimiento pendientes; no se ha iniciado sesión.'));
+  button.disabled=!health.configuracion?.habilitada;
+  const raw=sessionStorage.getItem(sessionKey),session=raw?JSON.parse(raw):null;
+  if(button.disabled===false&&session&&session.vence>Date.now())await profile(session.valor);
+}catch(e){show('Prueba detenida: '+e.message);button.disabled=false;}})();</script></body></html>
