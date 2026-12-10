@@ -1,1 +1,214 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-name" content="Deportes USACH"><meta name="apple-mobile-web-app-title" content="Deportes USACH"><link rel="icon" href="./assets/favicon.png"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.png"><link rel="manifest" href="./site.webmanifest"><title>Deportes USACH</title><script src="./config.js" defer></script><script src="./transport.js" defer></script><script src="./loader.js" defer></script></head><body></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deportes USACH">
+<meta name="application-name" content="Deportes USACH">
+<link rel="apple-touch-icon" sizes="180x180" href="https://deporteusach.github.io/portal/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://deporteusach.github.io/portal/assets/icon-192.png">
+
+  <title>Deportes USACH | Acceso al portal</title>
+  <link rel="stylesheet" href="./portal-estilo-2b4f6613b24f.css">
+
+  <link rel="stylesheet" href="./portal-estilo-26bd4655c798.css">
+
+<meta name="referrer" content="no-referrer"><link rel="manifest" href="./site.webmanifest"><link rel="preload" as="script" href="./portal-interfaz-1e86c02da66f.js"><link rel="preload" as="script" href="./portal-interfaz-2457face4990.js"><link rel="preload" as="script" href="./portal-interfaz-9c29263ab60f.js"><script src="./config.js?v=arranque-1" defer></script><script src="./transport.js?v=arranque-1" defer></script><script src="./loader.js?v=arranque-1" defer></script></head>
+<body data-portal-demo="0">
+  <main class="app-shell" id="loading-view">
+    <div class="ambient ambient--turquoise" aria-hidden="true"></div>
+    <div class="ambient ambient--orange" aria-hidden="true"></div>
+
+
+    <section class="loading-main" aria-labelledby="state-title">
+      <!-- Logo del acceso: solo en esta pantalla. El portal mantiene su Logo.html original. -->
+      <div class="crest-stage" aria-label="Emblema del Departamento de Deportes USACH">
+        <div class="crest-shadow" aria-hidden="true"></div>
+        <div class="crest-float">
+          <img class="crest-image" src="./portal-imagen-bf71d140b4fb.webp" alt="Deportes USACH" decoding="async">
+        </div>
+      </div>
+
+      <!-- Opción 01 aprobada: spinner que se transforma en check circular con efecto pop. -->
+      <div class="message-block" data-state="loading" role="status" aria-live="polite" aria-atomic="true">
+        <div class="auth01-visual" aria-hidden="true">
+          <div class="auth01-halo"></div>
+          <div class="status-mark" id="status-mark">
+            <span class="status-spinner"></span>
+            <span class="auth01-success">
+              <span class="auth01-disc">
+                <svg class="auth01-check" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+                  <path d="M7 16.5 13.5 23 25 10"></path>
+                </svg>
+              </span>
+            </span>
+            <span class="auth01-info">!</span>
+          </div>
+        </div>
+        <div class="auth01-word">
+          <div class="auth01-loading-copy">
+            <h1 class="message-title" id="state-title">Comprobando tu identidad...</h1>
+            <p class="message-detail" id="state-detail">Estamos verificando tu cuenta institucional.</p>
+          </div>
+          <div class="auth01-done-copy" aria-hidden="true">
+            <strong>Acceso autorizado</strong>
+            <small>Ingresando al portal…</small>
+          </div>
+        </div>
+        <span class="auth01-sr" id="status-text">Comprobando tu identidad...</span>
+        <button class="retry-button" id="retry-button" type="button" hidden>
+          <span aria-hidden="true">↻</span> Volver a comprobar
+        </button>
+        <a class="retry-button" id="institutional-signin" target="_top" rel="noopener noreferrer" hidden>Iniciar sesión institucional USACH</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>DEPARTAMENTO DE DEPORTES</span>
+      <span class="site-footer__dot" aria-hidden="true"></span>
+      <a href="https://www.usach.cl/" target="_blank" rel="noopener noreferrer">UNIVERSIDAD DE SANTIAGO DE CHILE</a>
+    </footer>
+  </main>
+
+  <!-- Portal del deportista. Permanece oculto hasta recibir AUTORIZADO del servidor. -->
+  <link rel="stylesheet" href="./portal-estilo-99a0738da542.css">
+<!-- Pantalla principal. El perfil real se inyecta solo después de autorización del servidor. -->
+<main id="portal-view" class="home-root" hidden>
+  <div class="home-app">
+    <aside class="home-sidebar" aria-label="Navegación del portal">
+      <div class="home-brand home-brand--desktop">
+        <div class="home-brand__logo"><img class="crest-image" src="./portal-imagen-b575b5f3a4b9.webp" alt="Deportes USACH" decoding="async" /></div>
+        <div><strong>DEPORTES <em>USACH</em></strong><small>Portal del deportista</small></div>
+      </div>
+      <p class="home-sidebar__label">MI ESPACIO</p>
+      <nav class="home-sidebar__nav" aria-label="Secciones">
+        <button class="home-sidebar__link is-active" data-home-tab="inicio" type="button"><svg><use href="#hico-house"/></svg> Inicio</button>
+
+        <button class="home-sidebar__link" data-home-tab="servicios" type="button"><svg><use href="#hico-grid"/></svg> Servicios</button>
+        <button class="home-sidebar__link" data-home-tab="capitania" type="button" id="home-captain-nav" hidden><svg><use href="#hico-shield"/></svg> Capitanía</button>
+        <button class="home-sidebar__link" data-home-tab="perfil" type="button"><svg><use href="#hico-user"/></svg> Mi perfil</button>
+      </nav>
+      <div class="home-sidebar__bottom"><span class="home-sidebar__bar"></span><small>Universidad de Santiago de Chile</small><a href="https://www.usach.cl/" target="_blank" rel="noopener noreferrer">Sitio institucional ↗</a></div>
+    </aside>
+
+    <div class="home-layout">
+      <header class="home-topbar">
+        <div class="home-brand home-brand--mobile" aria-label="Deportes USACH">
+          <div class="home-brand__logo"><img class="crest-image" src="./portal-imagen-b575b5f3a4b9.webp" alt="Deportes USACH" decoding="async" /></div>
+          <div><strong>DEPORTES <em>USACH</em></strong><small>Portal del deportista</small></div>
+        </div>
+        <div class="home-topbar__desktop"><span class="home-topbar__overline">UNIVERSIDAD DE SANTIAGO DE CHILE</span><strong>Tu espacio deportivo</strong></div>
+        <div class="home-topbar__actions">
+
+
+          <button type="button" class="home-avatar" id="home-avatar-initials" data-home-tab="perfil" aria-label="Ver mi perfil">VR</button>
+        </div>
+      </header>
+
+
+      <div class="home-page-inner">
+        <section class="home-screen is-current" id="home-panel-inicio" aria-labelledby="home-heading-inicio">
+          <div class="home-greeting"><span class="home-kicker"><span class="home-kicker__dot"></span> TU ESPACIO DEPORTIVO</span><h1 id="home-heading-inicio">¡Hola, <span id="home-greeting-name">Valentina</span>!</h1><p>Todo lo que necesitas para vivir tu selección al máximo.</p></div>
+
+          <article class="home-selection" aria-label="Tu selección deportiva">
+            <div class="home-selection__top">
+              <div class="home-selection__copy">
+                <span class="home-selection__eyebrow">● MI SELECCIÓN DEPORTIVA</span>
+                <h2 id="home-selection-name">Vóleibol femenino</h2>
+              </div>
+              <div class="home-selection__art" aria-hidden="true"><div class="home-selection__rings"></div><img id="home-selection-image" class="home-selection__image" alt="" width="512" height="512" decoding="async" /></div>
+            </div>
+
+            <p id="home-selection-more" class="home-selection__more" hidden></p>
+          </article>
+
+          <div class="home-section-title" id="home-quick-title"><div><span class="home-section-title__micro">LO QUE MÁS USAS</span><h2>Accesos rápidos</h2></div><button type="button" class="home-text-link" data-home-tab="servicios">Ver todos <svg><use href="#hico-arrow"/></svg></button></div>
+          <div class="home-quick-grid" id="home-quick-grid"></div>
+          <button type="button" id="home-captain-entry" data-home-tab="capitania" class="home-captain-entry" hidden><svg><use href="#hico-shield"/></svg><span><strong>Mi capitanía</strong><small>Reuniones, confirmaciones y acuerdos de tu selección</small></span><svg><use href="#hico-arrow"/></svg></button>
+
+
+
+
+          <div class="home-footer-note"><span>DEPORTES USACH</span><span class="home-footer-note__dot"></span><span>Universidad de Santiago de Chile</span></div>
+        </section>
+
+
+
+        <section class="home-screen" id="home-panel-servicios" aria-labelledby="home-heading-servicios" hidden>
+          <div class="home-subpage-head"><span class="home-kicker"><span class="home-kicker__dot"></span> A UN TOQUE DE DISTANCIA</span><h1 id="home-heading-servicios">Servicios deportivos</h1><p>Consulta la información y accede a los recursos disponibles.</p></div>
+          <div class="home-service-stack" id="home-service-stack"></div>
+          <div class="home-empty" id="home-service-empty" hidden>Todavía no hay servicios publicados.</div>
+          <div class="home-guidance" id="home-service-guidance"><svg><use href="#hico-info"/></svg><p>Consulta aquí la información, los requisitos y los contactos de cada servicio. Los enlaces disponibles se abrirán en una pestaña nueva.</p></div>
+        </section>
+
+        <section class="home-screen" id="home-panel-capitania" aria-labelledby="home-heading-capitania" hidden>
+          <div class="home-subpage-head home-captain-heading"><h1 id="home-heading-capitania">Mi capitanía</h1><p id="home-captain-selections"></p></div>
+          <div class="home-captain-tabs" role="tablist" aria-label="Secciones de Mi capitanía">
+            <button type="button" role="tab" id="home-captain-tab-resumen" data-captain-tab="resumen" aria-controls="home-captain-pane-resumen" aria-selected="true" tabindex="0" class="is-active">Resumen</button>
+
+            <button type="button" role="tab" id="home-captain-tab-reuniones" data-captain-tab="reuniones" aria-controls="home-captain-pane-reuniones" aria-selected="false" tabindex="-1">Reuniones</button>
+          </div>
+          <div class="home-captain-pane" role="tabpanel" id="home-captain-pane-resumen" aria-labelledby="home-captain-tab-resumen">
+            <div class="home-captain-summary" id="home-captain-summary" aria-live="polite"><p class="home-empty">Cargando novedades…</p></div>
+          </div>
+
+          <div class="home-captain-pane" role="tabpanel" id="home-captain-pane-reuniones" aria-labelledby="home-captain-tab-reuniones" hidden>
+            <div class="home-captain-list" id="home-captain-meetings"><p class="home-empty">Cargando reuniones…</p></div>
+          </div>
+        </section>
+
+        <section class="home-screen" id="home-panel-perfil" aria-labelledby="home-heading-perfil" hidden>
+          <div class="home-subpage-head"><span class="home-kicker"><span class="home-kicker__dot"></span> TU INFORMACIÓN</span><h1 id="home-heading-perfil">Mi perfil deportivo</h1></div>
+          <div class="home-profile-card"><div class="home-profile-avatar" id="home-profile-avatar">VR</div><div><strong id="home-profile-name">Mi nombre</strong></div></div>
+          <div class="home-profile-fields"><div><span>Selecciones</span><strong id="home-profile-selections">Vóleibol femenino</strong></div><div><span>Estado</span><strong class="home-positive" id="home-profile-status"><svg><use href="#hico-check"/></svg> Activo</strong></div><div><span>Semestre</span><strong id="home-profile-semester">—</strong></div><div><span>Correo institucional</span><strong id="home-profile-email">Pendiente de verificar</strong></div></div>
+          <div class="home-guidance" id="home-profile-guidance"><svg><use href="#hico-shield"/></svg><p>Si algún dato de tu perfil no coincide con la nómina, contacta al Departamento de Deportes.</p></div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="home-bottom-nav" aria-label="Navegación principal móvil">
+      <button type="button" data-home-tab="inicio" class="is-active"><svg><use href="#hico-house"/></svg><span>Inicio</span></button>
+
+      <button type="button" data-home-tab="servicios"><svg><use href="#hico-grid"/></svg><span>Servicios</span></button>
+      <button type="button" data-home-tab="capitania" id="home-captain-nav-mobile" hidden><svg><use href="#hico-shield"/></svg><span>Capitanía</span></button>
+      <button type="button" data-home-tab="perfil"><svg><use href="#hico-user"/></svg><span>Mi perfil</span></button>
+    </nav>
+  </div>
+
+  <div class="home-modal-layer" id="home-modal" hidden>
+    <div class="home-modal-backdrop" data-home-close></div>
+    <section class="home-modal" role="dialog" aria-modal="true" aria-labelledby="home-modal-title"><button type="button" class="home-modal__close" data-home-close aria-label="Cerrar"><svg><use href="#hico-x"/></svg></button><span class="home-modal__eyebrow" id="home-modal-eyebrow">INFORMACIÓN</span><h2 id="home-modal-title">Detalle</h2><p id="home-modal-body"></p><div class="home-modal__note" id="home-modal-note"></div><button type="button" class="home-modal__button" data-home-close>Entendido <svg><use href="#hico-check"/></svg></button></section>
+  </div>
+  <!-- Descarga directa: no se agrega ninguna opción al perfil del deportista. -->
+  <div class="home-modal-layer" id="home-certificado-modal" hidden>
+    <div class="home-modal-backdrop" data-cert-cerrar></div>
+    <section class="home-modal home-certificado-dialog" role="dialog" aria-modal="true" aria-labelledby="home-certificado-titulo">
+      <button type="button" class="home-modal__close" data-cert-cerrar aria-label="Cerrar"><svg><use href="#hico-x"/></svg></button>
+      <span class="home-modal__eyebrow">CERTIFICADOS DEPORTIVOS</span>
+      <h2 id="home-certificado-titulo">Certificado de pertenencia</h2>
+      <p id="home-certificado-estado" class="home-certificado-estado" role="status" aria-live="polite"></p>
+      <button type="button" class="home-modal__button" id="home-certificado-generar">Descargar PDF <svg><use href="#hico-arrow"/></svg></button>
+      <a id="home-certificado-enlace" class="home-certificado-enlace" hidden>Si no comenzó la descarga, toca aquí</a>
+    </section>
+  </div>
+
+  <div class="home-toast" id="home-toast" role="status" aria-live="polite" hidden></div>
+
+
+
+
+  <!-- Sprite SVG local: sin CDN, sin librerías externas. -->
+  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="home-icons"><symbol id="hico-house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-7h6v7"/></symbol><symbol id="hico-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 10h18c0-2-3-3-3-10ZM10 22h4"/></symbol><symbol id="hico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="hico-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.2-7 8-7s8 2.5 8 7"/></symbol><symbol id="hico-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol><symbol id="hico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="hico-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="hico-heart" viewBox="0 0 24 24"><path d="M20 13.5 12 21l-8-7.5C-1 8 6 2 11.1 6.8L12 7.6l.9-.8C18 2 25 8 20 13.5Z"/><path d="M4 12h4l2-3 3 6 2-3h5"/></symbol><symbol id="hico-document" viewBox="0 0 24 24"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11l-8-8Z"/><path d="M13 3v8h8M7 16l2 2 4-4"/></symbol><symbol id="hico-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a2 2 0 0 0 2 2h3l2 5h3l-2-5 10 4V4L8 8H5a2 2 0 0 0-2 2Z"/><path d="M8 8v8"/></symbol><symbol id="hico-clipboard" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="5" rx="1"/><path d="m8 14 2 2 5-5"/></symbol><symbol id="hico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol><symbol id="hico-shield" viewBox="0 0 24 24"><path d="M12 2 21 6v6c0 6-4 9-9 10-5-1-9-4-9-10V6l9-4Z"/><path d="m8 12 3 3 5-5"/></symbol><symbol id="hico-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol></svg>
+<link rel="stylesheet" href="./portal-estilo-8b9145e799c2.css">
+</main>
+
+  <script src="./portal-interfaz-1e86c02da66f.js" defer></script>
+<script src="./portal-interfaz-2457face4990.js" defer></script>
+
+  <script src="./portal-interfaz-9c29263ab60f.js" defer></script>
+
+</body>
+</html>

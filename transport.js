@@ -3,7 +3,7 @@
   const cfg=window.PORTAL_PAGES_CONFIG, FLOW='pageslive.oauth', SESSION='pageslive.session';
   const bytes=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const hash=async s=>bytes(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
-  let pendingSession,bootstrapResult;
+  let pendingSession,bootstrapPromise,initialAccessDelivered=false,initialAccessPromise;
   async function request(body){
     if(!cfg||!cfg.endpoint)throw Error('La versión completa de prueba todavía no está habilitada.');
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),330000);
@@ -12,7 +12,7 @@
     }finally{clearTimeout(timer);}
   }
   async function signIn(explicit){
-    if(explicit)sessionStorage.removeItem(FLOW+'.intentos');
+    if(explicit){sessionStorage.removeItem(FLOW+'.intentos');sessionStorage.removeItem(SESSION);pendingSession=null;bootstrapPromise=null;initialAccessDelivered=false;initialAccessPromise=null;}
     const verifier=bytes(crypto.getRandomValues(new Uint8Array(32))),result=await request({operacion:'auth.iniciar',desafio:await hash(verifier)});
     const target=new URL(result.urlAutorizacion);
     if(target.origin!=='https://accounts.google.com'||target.pathname!=='/o/oauth2/v2/auth'||target.searchParams.get('state')!==result.estado)throw Error('Retorno de autenticación no válido.');
@@ -32,8 +32,28 @@
     if(loop.length>=2)throw Error('IDENTIDAD_NO_DISPONIBLE');sessionStorage.setItem(FLOW+'.intentos',JSON.stringify([...loop,Date.now()]));return signIn();
   }
   async function identity(){if(!pendingSession)pendingSession=session().catch(e=>{pendingSession=null;throw e;});return pendingSession;}
+  function bootstrap(){
+    if(!bootstrapPromise)bootstrapPromise=(async()=>request({operacion:'portal.bootstrap',sesion:await identity()}))().catch(e=>{bootstrapPromise=null;if(e.message==='SESION_INVALIDA'){pendingSession=null;sessionStorage.removeItem(SESSION);}throw e;});
+    return bootstrapPromise;
+  }
   async function rpc(method,args){
-    if(window.__SB89_BOOT_ERROR__&&method==='verificarAccesoInicialConIlustracion')return {codigo:['NO_AUTORIZADO','CUENTA_NO_INSTITUCIONAL'].includes(window.__SB89_BOOT_ERROR__)?window.__SB89_BOOT_ERROR__:'IDENTIDAD_NO_DISPONIBLE',accesoInstitucional:cfg.recovery};
+    if(method==='verificarAccesoInicialConIlustracion'&&args.length===0&&!initialAccessDelivered){
+      if(!initialAccessPromise)initialAccessPromise=(async()=>{
+        try{
+          const boot=await bootstrap();
+          if(boot.tipo==='funcionario')return new Promise(()=>{});
+          if(boot.acceso){initialAccessDelivered=true;return boot.acceso;}
+          // Compatible con la reversión a la API v92.
+          initialAccessDelivered=true;return rpc(method,args);
+        }catch(e){
+          initialAccessPromise=null;
+          const known=['NO_AUTORIZADO','CUENTA_NO_INSTITUCIONAL','IDENTIDAD_NO_DISPONIBLE'];
+          if(known.includes(e.message))return {codigo:e.message,accesoInstitucional:cfg.recovery};
+          throw e;
+        }
+      })();
+      return initialAccessPromise;
+    }
     const token=await identity();if(!cfg.methods.includes(method))throw Error('Operación no disponible en esta versión.');
     const write=cfg.writes.includes(method),fingerprint=await hash(method+'|'+JSON.stringify(args)),slot='pageslive.request.'+fingerprint;
     let id=write?sessionStorage.getItem(slot):null;if(!id){id=Date.now().toString(36)+'-'+bytes(crypto.getRandomValues(new Uint8Array(32)));if(write)sessionStorage.setItem(slot,id);}
@@ -48,5 +68,5 @@
     return (...args)=>{rpc(key,args).then(v=>{if(ok)ok(v,user);},e=>{if(fail)fail(e,user);});};
   }});}
   window.google={script:{get run(){return runner(null,null,undefined);}}};
-  window.PortalPages=Object.freeze({rpc,signIn,async bootstrap(){if(!bootstrapResult)bootstrapResult=await request({operacion:'portal.bootstrap',sesion:await identity()});return bootstrapResult;}});
+  window.PortalPages=Object.freeze({rpc,signIn,bootstrap});
 })();
