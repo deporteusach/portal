@@ -1,0 +1,14 @@
+
+.home-captain-meeting{display:grid;gap:10px;max-width:100%}
+.home-captain-meeting__data{color:#526e73;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.home-captain-meeting__state{font-size:12px;font-weight:700;color:#247464}
+.home-captain-meeting__state.is-cancelled{color:#a6534f}
+.home-captain-meeting__form{display:grid;gap:10px;margin-top:5px}
+.home-captain-meeting__form label{display:grid;gap:5px;font-size:12px;color:#536a70;font-weight:700}
+.home-captain-meeting__form select,.home-captain-meeting__form input{width:100%;padding:11px 12px;border:1px solid #bcd2d0;background:white;color:#243e45;border-radius:11px;font:inherit;font-size:14px;min-height:44px}
+.home-captain-meeting__form button{border:0;border-radius:12px;background:#008f8e;color:white;font-weight:700;font:inherit;font-size:13px;min-height:44px;padding:10px 14px;cursor:pointer}
+.home-captain-meeting__form button:disabled{opacity:.55;cursor:default}
+.home-captain-meeting__note{font-size:12px;color:#486c72;line-height:1.5}
+
+.home-bottom-nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.home-bottom-nav [hidden]{display:none!important}
